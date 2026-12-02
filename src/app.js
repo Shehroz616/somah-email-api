@@ -6,7 +6,7 @@ import contactRoutes from "./routes/contact.routes.js";
 
 const app = express();
 app.use(helmet());
-const allowedOrigins = (process.env.CLIENT_URL || "").split(",").map((s) => s.trim()).filter(Boolean);
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean);
 const corsOptions = {
   origin: allowedOrigins,
   methods: ["POST", "OPTIONS"],

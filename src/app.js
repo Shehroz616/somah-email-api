@@ -6,7 +6,14 @@ import contactRoutes from "./routes/contact.routes.js";
 
 const app = express();
 app.use(helmet());
-app.use(cors({ origin: process.env.ALLOWED_ORIGINS }));
+const allowedOrigins = (process.env.CLIENT_URL || "").split(",").map((s) => s.trim()).filter(Boolean);
+const corsOptions = {
+  origin: allowedOrigins,
+  methods: ["POST", "OPTIONS"],
+  allowedHeaders: ["Content-Type"],
+};
+app.use(cors(corsOptions));
+app.options("*", cors(corsOptions));
 app.use(express.json({ limit: "10kb" }));
 
 app.use("/api/contact", contactRoutes);

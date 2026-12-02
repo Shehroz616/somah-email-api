@@ -12,7 +12,17 @@ The backend is organized into `src/config`, `src/controllers`, `src/middleware`,
 4. Start the API with `npm run dev`. It listens on port `4000` by default.
 5. Set `VITE_CONTACT_API_URL=http://localhost:4000` in each active app's local environment file.
 
-The app's browser origin must be listed exactly in `ALLOWED_ORIGINS`. The example includes common local Vite ports; add or remove origins to match your local setup. For production, set this to the four deployed site origins and configure each app's `VITE_CONTACT_API_URL` to the deployed API base URL.
+The app's browser origin must be listed in `ALLOWED_ORIGINS`. The example includes common local Vite ports; add or remove origins to match your local setup. For production, set this to the deployed site origins and configure each app's `VITE_CONTACT_API_URL` to the deployed API base URL.
+
+### Vercel
+
+In the email API's Vercel project, add `ALLOWED_ORIGINS` as an environment variable with the exact origins of the deployed frontend sites, comma-separated. For example:
+
+```text
+ALLOWED_ORIGINS=https://somah-group.vercel.app,https://somah-funding.vercel.app
+```
+
+Use the actual domains shown in the browser address bar, including `https://` and any custom domain, but no paths. After saving the variable, redeploy the API. Preview deployments with different domains must also be explicitly listed if they need to submit forms. The API normalizes trailing slashes in configured values and does not allow unlisted origins.
 
 ## SMTP configuration
 

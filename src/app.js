@@ -2,8 +2,23 @@ import 'dotenv/config';
 import express from 'express';
 import contactRouter from './routes/contact.routes.js';
 
+function normalizeOrigin(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+      return null;
+    }
+    return url.origin;
+  } catch {
+    return null;
+  }
+}
+
 const allowedOrigins = new Set(
-  (process.env.ALLOWED_ORIGINS || '').split(',').map((origin) => origin.trim()).filter(Boolean),
+  (process.env.ALLOWED_ORIGINS || '')
+    .split(',')
+    .map((origin) => normalizeOrigin(origin.trim()))
+    .filter(Boolean),
 );
 if (allowedOrigins.size === 0) {
   throw new Error('ALLOWED_ORIGINS must contain at least one browser origin');
@@ -19,7 +34,7 @@ app.use((req, res, next) => {
     return next();
   }
 
-  if (!origin || !allowedOrigins.has(origin)) {
+  if (!origin || !allowedOrigins.has(normalizeOrigin(origin))) {
     return res.status(403).json({ error: 'This website is not allowed to submit enquiries.' });
   }
 

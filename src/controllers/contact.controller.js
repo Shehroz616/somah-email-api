@@ -1,4 +1,5 @@
 import { transporter } from '../config/mailer.js';
+import { buildContactEmail } from "../templates/contactEmail.js";
 
 function escapeHtml(value) {
   return value.replace(/[&<>"']/g, (character) => ({
@@ -21,10 +22,7 @@ export async function submitContact(req, res) {
     ['Client type', customerType || 'Not specified'],
     ['Requirements', message.trim() || 'Not provided'],
   ];
-  const text = fields.map(([label, value]) => `${label}: ${value}`).join('\n\n');
-  const html = fields
-    .map(([label, value]) => `<p><strong>${escapeHtml(label)}:</strong><br>${escapeHtml(value).replace(/\n/g, '<br>')}</p>`)
-    .join('');
+  const { html, text } = buildContactEmail(req.body);
 
   try {
     await transporter.sendMail({

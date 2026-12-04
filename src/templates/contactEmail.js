@@ -31,13 +31,7 @@ export function buildContactEmail(data) {
     timeZone: "UTC",
   }) + " UTC";
 
-  const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>New enquiry</title>
-</head>
+  const html = `
 <body style="margin:0;padding:0;background:#f4f4f5;">
   <div style="display:none;max-height:0;overflow:hidden;opacity:0;">
     New enquiry from ${esc(name)} at ${esc(company)}
@@ -100,8 +94,7 @@ export function buildContactEmail(data) {
       </td>
     </tr>
   </table>
-</body>
-</html>`;
+</body>`;
 
   const text = [
     `New enquiry - ${source}`,
